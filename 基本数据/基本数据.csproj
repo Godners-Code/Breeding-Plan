@@ -68,23 +68,31 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="单日、阶段、周期\单日.cs" />
-    <Compile Include="单日、阶段、周期\单日.结构.cs" />
-    <Compile Include="单日、阶段、周期\周期.cs" />
-    <Compile Include="单日、阶段、周期\周期.序列.cs" />
-    <Compile Include="单日、阶段、周期\阶段.cs" />
-    <Compile Include="单日、阶段、周期\阶段.结构.cs" />
-    <Compile Include="行动\行动.cs" />
-    <Compile Include="行动\行动.一般.cs" />
-    <Compile Include="行动\行动.加强.cs" />
-    <Compile Include="行动\行动.强化.cs" />
-    <Compile Include="行动\行动.扩展.cs" />
-    <Compile Include="行动\行动.补给.cs" />
-    <Compile Include="行动\行动.常规.cs" />
-    <Compile Include="行动\行动.特种.cs" />
-    <Compile Include="行动\行动.类型.cs" />
-    <Compile Include="行动\行动.结构.cs" />
-    <Compile Include="行动\行动.集结.cs" />
+    <Compile Include="基本数据接口.cs" />
+    <Compile Include="单日.cs" />
+    <Compile Include="单日.序列.纵深.cs" />
+    <Compile Include="单日.序列.输送.cs" />
+    <Compile Include="单日.结构.cs" />
+    <Compile Include="周期.cs" />
+    <Compile Include="周期.序列.整合.cs" />
+    <Compile Include="周期.结构.cs" />
+    <Compile Include="阶段.cs" />
+    <Compile Include="阶段.序列.空闲.cs" />
+    <Compile Include="单日.序列.突破.cs" />
+    <Compile Include="阶段.序列.舒适.cs" />
+    <Compile Include="阶段.序列.崇拜.cs" />
+    <Compile Include="阶段.结构.cs" />
+    <Compile Include="行动.cs" />
+    <Compile Include="行动.序列.一般.cs" />
+    <Compile Include="行动.序列.加强.cs" />
+    <Compile Include="行动.序列.强化.cs" />
+    <Compile Include="行动.序列.扩展.cs" />
+    <Compile Include="行动.序列.补给.cs" />
+    <Compile Include="行动.序列.常规.cs" />
+    <Compile Include="行动.序列.特种.cs" />
+    <Compile Include="数据类型.cs" />
+    <Compile Include="行动.结构.cs" />
+    <Compile Include="行动.序列.普通.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -100,6 +108,10 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="单日、阶段、周期\" />
+    <Folder Include="行动\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,12 +1,14 @@
 ﻿using System;
+using 行动参数 = System.Tuple<System.Double, System.Boolean, System.Boolean>;
 
 namespace BP
 {
     partial class 行动
     {
-        partial class 普通序列
+        partial class 序列
         {
-            internal static readonly Double[] 灵力变动 = new Double[360] {
+            private const Int32 普通持续 = 360;
+            private static readonly Double[] 普通灵力 = new Double[普通持续] {
                 2.5163, 2.485, 2.4225, 2.3286, 2.2034, 2.0469, 1.8592, 1.6401, 1.3898, 1.1081,
                 0.8065, 0.53, 0.29, 0.0865, -0.0806, -0.2112, -0.3053, -0.363, -0.3842, -0.3689,
                 -0.3224, -0.2652, -0.2026, -0.1346, -0.0612, 0.0177, 0.102, 0.1918, 0.2869, 0.3875,
@@ -44,7 +46,7 @@ namespace BP
                 -0.5386, -0.694, -0.9129, -1.1953, -1.5412, -1.9507, -2.4236, -2.9601, -3.5601, -4.2236,
                 -4.928, -5.5823, -6.1639, -6.6728, -7.1091, -7.4726, -7.7634, -7.9815, -8.1269, -8.1996
             };
-            internal static readonly Boolean[] 效用产生 = new Boolean[360] {
+            private static readonly Boolean[] 普通效用 = new Boolean[普通持续] {
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
@@ -82,7 +84,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false
             };
-            internal static readonly Boolean[] 功效输出 = new Boolean[360] {
+            private static readonly Boolean[] 普通功效 = new Boolean[普通持续] {
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
@@ -120,6 +122,15 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false
             };
+            private static 行动参数 普通参数 (Int32 I) => Tuple.Create(普通灵力[I], 普通效用[I], 普通功效[I]);
+            internal static 行动参数[] 普通
+            {
+                get
+                {
+                    行动参数[] 输出 = new 行动参数[普通持续];
+                    for (Int32 I = 0; I < 普通持续; I++) 输出[I] = 普通参数(I); return 输出;
+                }
+            }
         }
     }
 }

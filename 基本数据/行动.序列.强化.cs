@@ -1,12 +1,14 @@
 ﻿using System;
+using 行动参数 = System.Tuple<System.Double, System.Boolean, System.Boolean>;
 
 namespace BP
 {
     partial class 行动
     {
-        partial class 强化序列
+        partial class 序列
         {
-            internal static readonly Double[] 灵力变动 = new Double[630] {
+            private const Int32 强化持续 = 630;
+            private static readonly Double[] 强化灵力 = new Double[强化持续] {
                 1.1161, 1.1091, 1.095, 1.0739, 1.0457, 1.0106, 0.9683, 0.9191, 0.8628, 0.7994,
                 0.7361, 0.7009, 0.7009, 0.7361, 0.8065, 0.912, 1.0528, 1.2287, 1.4399, 1.6862,
                 1.9496, 2.1574, 2.2915, 2.3518, 2.3384, 2.2513, 2.0905, 1.856, 1.5477, 1.1657,
@@ -71,7 +73,7 @@ namespace BP
                 -3.6669, -3.9342, -4.129, -4.2513, -4.3012, -4.2786, -4.1835, -4.0159, -3.7759, -3.4635,
                 -3.097, -2.7506, -2.4427, -2.1732, -1.9423, -1.7498, -1.5958, -1.4803, -1.4034, -1.3649
             };
-            internal static readonly Boolean[] 效用产生 = new Boolean[630] {
+            private static readonly Boolean[] 强化效用 = new Boolean[强化持续] {
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
@@ -136,7 +138,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false
             };
-            internal static readonly Boolean[] 功效输出 = new Boolean[630] {
+            private static readonly Boolean[] 强化功效 = new Boolean[强化持续] {
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false,
@@ -201,6 +203,15 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false
             };
+            private static 行动参数 强化参数 (Int32 I) => Tuple.Create(强化灵力[I], 强化效用[I], 强化功效[I]);
+            internal static 行动参数[] 强化
+            {
+                get
+                {
+                    行动参数[] 输出 = new 行动参数[强化持续];
+                    for (Int32 I = 0; I < 强化持续; I++) 输出[I] = 强化参数(I); return 输出;
+                }
+            }
         }
     }
 }
