@@ -10,18 +10,19 @@ namespace BP
 {
     internal class Program
     {
+        private static void 初始化()
+        { 行动.初始化(); 单日.初始化(); 阶段.初始化(); 周期.初始化(); }
         internal static void Main ()
         {
             //       internal static 单日结构 突破, 输送, 纵深;
-            行动.初始化(); 单日.初始化();
+            初始化();
             Int32 W = 0;
-            foreach (行动结构 A in 单日.输送.行动序列)
-                W += A.持续;
+            for (Int32 I = 0; I < 周期.整合.阶段序列.Length; I++)
+            {
+                for (Int32 J = 0; J < 周期.整合.阶段序列[I].单日序列.Length; J++)
+                    W++;
+            }
             Debug.WriteLine(W);
-            foreach (行动结构 A in 单日.纵深.行动序列)
-                W += A.持续;
-            Debug.WriteLine(W);
-
 
 
             //Console.ReadLine();
