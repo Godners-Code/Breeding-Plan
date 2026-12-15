@@ -68,6 +68,12 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="行动\行动.cs" />
+    <Compile Include="行动\行动.初始.cs" />
+    <Compile Include="行动\行动.常规.cs" />
+    <Compile Include="行动\行动.特种.cs" />
+    <Compile Include="行动\行动.类型.cs" />
+    <Compile Include="行动\行动.结构.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
