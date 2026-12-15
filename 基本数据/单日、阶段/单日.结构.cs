@@ -1,15 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BP
 {
     partial struct 单日结构
     {
         internal String 识别号 { get; }
-        internal Int32 行动数量 => 行动序列.Length; 
+        internal Int32 持续 => 行动序列.Length;
         internal String 描述 { get; }
         internal Char 符号 { get; }
         internal 行动结构[] 行动序列 { get; }
