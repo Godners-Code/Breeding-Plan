@@ -87,14 +87,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false
             };
             private static 行动参数 扩展参数 (Int32 I) => Tuple.Create(扩展灵力[I], 扩展效用[I], 扩展功效[I]);
-            internal static 行动参数[] 扩展
-            {
-                get
-                {
-                    行动参数[] 输出 = new 行动参数[扩展持续];
-                    for (Int32 I = 0; I < 扩展持续; I++) 输出[I] = 扩展参数(I); return 输出;
-                }
-            }
+            internal static 行动参数[] 扩展 => Array.ConvertAll(序号(扩展持续), 扩展参数);
         }
     }
 }

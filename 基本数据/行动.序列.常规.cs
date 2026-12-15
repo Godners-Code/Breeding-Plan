@@ -42,14 +42,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false
             };
             private static 行动参数 常规参数 (Int32 I) => Tuple.Create(常规灵力[I], 常规效用[I], 常规功效[I]);
-            internal static 行动参数[] 常规
-            {
-                get
-                {
-                    行动参数[] 输出 = new 行动参数[常规持续];
-                    for (Int32 I = 0; I < 常规持续; I++) 输出[I] = 常规参数(I); return 输出;
-                }
-            }
+            internal static 行动参数[] 常规 => Array.ConvertAll(序号(常规持续), 常规参数);
         }
     }
 }

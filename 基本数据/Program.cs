@@ -25,7 +25,7 @@ namespace BP
         {
 
             初始化();
-            Int32 W = 0;
+            Double W = 0;
             for (Int32 I = 0; I < 周期.整合.阶段序列.Length; I++)
             {
                 for (Int32 J = 0; J < 周期.整合.阶段序列[I].单日序列.Length; J++)
@@ -34,11 +34,22 @@ namespace BP
             Debug.WriteLine(W);
             W = 0;
             for (Int32 I = 0; I < 单日.突破.行动序列.Length; I++)
-                W += 单日.突破.行动序列[I].持续;
+            { W += 单日.突破.行动序列[I].持续; }
+
+            for (Int32 I = 0; I < 行动.常规.持续; I++)
+                Debug.WriteLine(行动.常规.灵力变动[I]);
+
             Debug.WriteLine(W);
             Debug.WriteLine(全部对象类型.Length);
+            W = 0;
+            foreach (单日结构 X in 单日.全部对象)
+            {
+                W = 0;
+                
+                Debug.WriteLine($"{X.描述}={W}");
+            }
 
-
+            Debug.WriteLine(W);
             //Console.ReadLine();
         }
         //private interface ccc

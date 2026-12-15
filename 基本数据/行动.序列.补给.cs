@@ -33,14 +33,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false
             };
             private static 行动参数 补给参数 (Int32 I) => Tuple.Create(补给灵力[I], 补给效用[I], 补给功效[I]);
-            internal static 行动参数[] 补给
-            {
-                get
-                {
-                    行动参数[] 输出 = new 行动参数[补给持续];
-                    for (Int32 I = 0; I < 补给持续; I++) 输出[I] = 补给参数(I); return 输出;
-                }
-            }
+            internal static 行动参数[] 补给 => Array.ConvertAll(序号(补给持续), 补给参数);
         }
     }
 }

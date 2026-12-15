@@ -69,14 +69,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false
             };
             private static 行动参数 特种参数 (Int32 I) => Tuple.Create(特种灵力[I], 特种效用[I], 特种功效[I]);
-            internal static 行动参数[] 特种
-            {
-                get
-                {
-                    行动参数[] 输出 = new 行动参数[特种持续];
-                    for (Int32 I = 0; I < 特种持续; I++) 输出[I] = 特种参数(I); return 输出;
-                }
-            }
+            internal static 行动参数[] 特种 => Array.ConvertAll(序号(特种持续), 特种参数);
         }
     }
 }

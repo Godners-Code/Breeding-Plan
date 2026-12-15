@@ -60,14 +60,7 @@ namespace BP
                 false, false, false, false, false, false, false, false, false, false
             };
             private static 行动参数 加强参数 (Int32 I) => Tuple.Create(加强灵力[I], 加强效用[I], 加强功效[I]);
-            internal static 行动参数[] 加强
-            {
-                get
-                {
-                    行动参数[] 输出 = new 行动参数[加强持续];
-                    for (Int32 I = 0; I < 加强持续; I++) 输出[I] = 加强参数(I); return 输出;
-                }
-            }
+            internal static 行动参数[] 加强 => Array.ConvertAll(序号(加强持续), 加强参数);
         }
     }
 }
