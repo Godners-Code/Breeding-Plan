@@ -68,12 +68,19 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="单日\单日.cs" />
+    <Compile Include="单日\单日.结构.cs" />
     <Compile Include="行动\行动.cs" />
-    <Compile Include="行动\行动.初始.cs" />
+    <Compile Include="行动\行动.一般.cs" />
+    <Compile Include="行动\行动.加强.cs" />
+    <Compile Include="行动\行动.强化.cs" />
+    <Compile Include="行动\行动.扩展.cs" />
+    <Compile Include="行动\行动.补给.cs" />
     <Compile Include="行动\行动.常规.cs" />
     <Compile Include="行动\行动.特种.cs" />
     <Compile Include="行动\行动.类型.cs" />
     <Compile Include="行动\行动.结构.cs" />
+    <Compile Include="行动\行动.集结.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

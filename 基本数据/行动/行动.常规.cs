@@ -4,7 +4,7 @@ namespace BP
 {
     partial class 行动
     {
-        partial class 常规值
+        partial class 常规序列
         {
             internal static readonly Double[] 灵力变动 = new Double[90] {
                 2.9911,  2.9917,  2.9927,  2.9944,   2.9965,   2.9992,   3.0024,   3.0062,   3.0105,   3.0153,
