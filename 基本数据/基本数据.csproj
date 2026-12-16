@@ -76,10 +76,12 @@
     <Compile Include="周期.cs" />
     <Compile Include="周期.序列.整合.cs" />
     <Compile Include="周期.结构.cs" />
+    <Compile Include="数据描述接口.cs" />
     <Compile Include="展开.cs" />
     <Compile Include="展开.计算.cs" />
     <Compile Include="展开.结构.cs" />
     <Compile Include="展开.结构.构造.cs" />
+    <Compile Include="数据符号.cs" />
     <Compile Include="行动.参数.cs" />
     <Compile Include="阶段.cs" />
     <Compile Include="阶段.序列.空闲.cs" />

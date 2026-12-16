@@ -1,6 +1,11 @@
-﻿namespace BP
+﻿using System;
+
+namespace BP
 {
-    internal readonly partial struct 阶段结构 { }
+    internal readonly partial struct 展开结构 
+    {
+        private static String TF (Boolean V) => V ? "T" : "F";
+    }
     internal static partial class 展开
     {
         internal static 展开结构[] 突破, 输送, 纵深, 崇拜, 舒适, 空闲, 整合;

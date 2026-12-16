@@ -34,7 +34,7 @@ namespace BP
             //Debug.WriteLine($"工作集={p.WorkingSet64}, 私有={p.PrivateMemorySize64}, 虚拟={p.VirtualMemorySize64}, 峰值={p.PeakWorkingSet64}");
 
 
-            Double W = 0;
+            Double W = 0; Int32 P;
             for (Int32 I = 0; I < 周期.整合.阶段序列.Length; I++)
             {
                 for (Int32 J = 0; J < 周期.整合.阶段序列[I].单日序列.Length; J++)
@@ -60,8 +60,14 @@ namespace BP
             //Debug.WriteLine(阶段.崇拜展开.Length/1440);
             //Debug.WriteLine(阶段.舒适展开.Length/1440);
             //Debug.WriteLine(阶段.空闲展开.Length/1440);
-            Debug.WriteLine(W);
+            P = 1;
+            Debug.WriteLine($"{P:D6}");
             Debug.WriteLine(展开.整合.Length);
+            Debug.WriteLine(Convert.ToChar(数据符号.整合));
+            Debug.WriteLine($"{数据符号.整合}");
+            Debug.WriteLine(展开.整合[300001].完整名称);
+            Debug.WriteLine(展开.整合[300001]);
+
 
 
             //展开结构[] 突破展开 = 单日.展开(单日.突破);
