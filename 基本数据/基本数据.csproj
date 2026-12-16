@@ -76,6 +76,11 @@
     <Compile Include="周期.cs" />
     <Compile Include="周期.序列.整合.cs" />
     <Compile Include="周期.结构.cs" />
+    <Compile Include="展开.cs" />
+    <Compile Include="展开.计算.cs" />
+    <Compile Include="展开.结构.cs" />
+    <Compile Include="展开.结构.构造.cs" />
+    <Compile Include="行动.参数.cs" />
     <Compile Include="阶段.cs" />
     <Compile Include="阶段.序列.空闲.cs" />
     <Compile Include="单日.序列.突破.cs" />
@@ -109,9 +114,6 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="单日、阶段、周期\" />
-    <Folder Include="行动\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

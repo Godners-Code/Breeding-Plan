@@ -1,5 +1,4 @@
 ﻿using System;
-using 行动参数 = System.Tuple<System.Double, System.Boolean, System.Boolean>;
 
 namespace BP
 {
@@ -59,7 +58,7 @@ namespace BP
                 false,  true, false, false, false, false, false, false, false, false,
                 false, false, false, false, false, false, false, false, false, false
             };
-            private static 行动参数 加强参数 (Int32 I) => Tuple.Create(加强灵力[I], 加强效用[I], 加强功效[I]);
+            private static 行动参数 加强参数 (Int32 I) => new 行动参数(加强灵力[I], 加强效用[I], 加强功效[I]);
             internal static 行动参数[] 加强 => Array.ConvertAll(序号(加强持续), 加强参数);
         }
     }

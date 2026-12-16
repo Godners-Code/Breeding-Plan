@@ -1,5 +1,4 @@
 ﻿using System;
-using 行动参数 = System.Tuple<System.Double, System.Boolean, System.Boolean>;
 
 namespace BP
 {
@@ -13,13 +12,14 @@ namespace BP
         internal Double[] 灵力变动 { get; }  // Delta
         internal Boolean[] 效用产生 { get; } // Utility
         internal Boolean[] 功效输出 { get; } // Effect
+        internal 行动参数[] 参数序列 { get; }
         internal 行动结构 (String 识别号, String 描述, Char 符号, 数据类型 类型, 行动参数[] 参数序列)
         {
-            this.识别号 = 识别号; 持续 = 参数序列.Length; this.描述 = 描述; this.符号 = 符号;
-            this.类型 = 类型; 灵力变动 = Item1(参数序列); 效用产生 = Item2(参数序列); 功效输出 = Item3(参数序列);
+            this.识别号 = 识别号; 持续 = 参数序列.Length; this.描述 = 描述; this.符号 = 符号; this.参数序列 = 参数序列;
+            this.类型 = 类型; 灵力变动 = 灵力参数(参数序列); 效用产生 = 效用参数(参数序列); 功效输出 = 功效参数(参数序列);
         }
-        private static Double[] Item1 (行动参数[] VS) => Array.ConvertAll(VS, V => V.Item1);
-        private static Boolean[] Item2 (行动参数[] VS) => Array.ConvertAll(VS, V => V.Item2);
-        private static Boolean[] Item3 (行动参数[] VS) => Array.ConvertAll(VS, V => V.Item3);
+        private static Double[] 灵力参数 (行动参数[] VS) => Array.ConvertAll(VS, V => V.灵力变动);
+        private static Boolean[] 效用参数 (行动参数[] VS) => Array.ConvertAll(VS, V => V.效用产生);
+        private static Boolean[] 功效参数 (行动参数[] VS) => Array.ConvertAll(VS, V => V.功效输出);
     }
 }

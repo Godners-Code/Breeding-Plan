@@ -1,5 +1,4 @@
 ﻿using System;
-using 行动参数 = System.Tuple<System.Double, System.Boolean, System.Boolean>;
 
 namespace BP
 {
@@ -41,7 +40,7 @@ namespace BP
                 false, false, false, false, false, false, false, false,  true, false,
                 false, false, false, false, false, false, false, false, false, false
             };
-            private static 行动参数 常规参数 (Int32 I) => Tuple.Create(常规灵力[I], 常规效用[I], 常规功效[I]);
+            private static 行动参数 常规参数 (Int32 I) => new 行动参数(常规灵力[I], 常规效用[I], 常规功效[I]);
             internal static 行动参数[] 常规 => Array.ConvertAll(序号(常规持续), 常规参数);
         }
     }

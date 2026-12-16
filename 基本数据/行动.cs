@@ -4,6 +4,7 @@ using System.Linq;
 namespace BP
 {
     internal readonly partial struct 行动结构 { };
+    internal sealed partial class 行动参数 : Tuple<Double, Boolean, Boolean> { };
     internal static partial class 行动
     {
         private static partial class 序列
@@ -11,8 +12,6 @@ namespace BP
             private static Int32[] 序号 (Int32 数量) => Enumerable.Range(0, 数量).ToArray();
         }
         internal static 行动结构 常规, 特种, 初始, 缓冲, 终结, 普通, 强化, 一般, 加强, 扩展;
-        internal static 行动结构[] 全部对象 => new 行动结构[10]
-        { 常规, 特种, 初始, 缓冲, 终结, 普通, 强化, 一般, 加强, 扩展 };
         internal static void 初始化 ()
         {
             常规 = new 行动结构("E0", "Usual", 'U', 数据类型.执行, 序列.常规);
