@@ -76,6 +76,7 @@
     <Compile Include="周期.cs" />
     <Compile Include="周期.序列.整合.cs" />
     <Compile Include="周期.结构.cs" />
+    <Compile Include="展开.描述.cs" />
     <Compile Include="数据描述接口.cs" />
     <Compile Include="展开.cs" />
     <Compile Include="展开.计算.cs" />

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 
 namespace BP
@@ -13,23 +12,14 @@ namespace BP
     {
         private static void 初始化 ()
         { 行动.初始化(); 单日.初始化(); 阶段.初始化(); 周期.初始化(); 展开.初始化(); }
-        //private static I基本数据[] 全部对象类型;
-        //private static void 初始化全部类型 ()
-        //{
-        //    全部对象类型 = new I基本数据[17];
-        //    //for (Int32 I = 0; I < 10; I++) 全部对象类型[I + 00] = 行动.全部对象[I];
-        //    //for (Int32 I = 0; I < 03; I++) 全部对象类型[I + 10] = 单日.全部对象[I];
-        //    //for (Int32 I = 0; I < 03; I++) 全部对象类型[I + 13] = 阶段.全部对象[I];
-        //    //for (Int32 I = 0; I < 01; I++) 全部对象类型[I + 16] = 周期.全部对象[I];
-        //}
-        //private static I基本数据 查找对象 (Char C)
-        //{ foreach (I基本数据 I in 全部对象类型) if (I.符号 == C) return I; return null; }
+
         internal static void Main ()
         {
-            
+
             //Process p = Process.GetCurrentProcess(); p.Refresh();
             //Debug.WriteLine($"工作集={p.WorkingSet64}, 私有={p.PrivateMemorySize64}, 虚拟={p.VirtualMemorySize64}, 峰值={p.PeakWorkingSet64}");
             初始化();
+
             //p.Refresh();
             //Debug.WriteLine($"工作集={p.WorkingSet64}, 私有={p.PrivateMemorySize64}, 虚拟={p.VirtualMemorySize64}, 峰值={p.PeakWorkingSet64}");
 
@@ -68,7 +58,18 @@ namespace BP
             Debug.WriteLine(展开.整合[300001].完整名称);
             Debug.WriteLine(展开.整合[300001]);
 
+            Dictionary<Double, Int32> DDI = new Dictionary<Double, Int32>();
+            foreach (展开结构 V in 展开.整合)
+            {
+                if (DDI.ContainsKey(V.灵力变动)) DDI[V.灵力变动] += 1;
+                else DDI.Add(V.灵力变动, 1);
+            }
+            Debug.WriteLine($"灵力变动值 = {DDI.Count} 钟");
+            //foreach (Double V in DDI.Keys)
+            //    Debug.WriteLine($"[{V:00.0000}] = {DDI[V]}");
+            Debug.WriteLine($"{DDI.Keys.Min()}\t{DDI.Values.Max()}");
 
+            //Debug.WriteLine(sizeof(展开结构));
 
             //展开结构[] 突破展开 = 单日.展开(单日.突破);
             //for (Int32 I = 0; I < 单日.突破展开.Length; I++)
