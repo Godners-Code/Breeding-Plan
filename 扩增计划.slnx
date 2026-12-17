@@ -1,3 +1,22 @@
 <Solution>
+  <Folder Name="/持久数据/">
+    <File Path="持久数据/一般展开.csv" />
+    <File Path="持久数据/初始展开.csv" />
+    <File Path="持久数据/加强展开.csv" />
+    <File Path="持久数据/崇拜展开.csv" />
+    <File Path="持久数据/常规展开.csv" />
+    <File Path="持久数据/强化展开.csv" />
+    <File Path="持久数据/扩展展开.csv" />
+    <File Path="持久数据/整合展开.csv" />
+    <File Path="持久数据/普通展开.csv" />
+    <File Path="持久数据/特种展开.csv" />
+    <File Path="持久数据/空闲展开.csv" />
+    <File Path="持久数据/突破展开.csv" />
+    <File Path="持久数据/纵深展开.csv" />
+    <File Path="持久数据/终结展开.csv" />
+    <File Path="持久数据/缓冲展开.csv" />
+    <File Path="持久数据/舒适展开.csv" />
+    <File Path="持久数据/输送展开.csv" />
+  </Folder>
   <Project Path="基本数据/基本数据.csproj" />
 </Solution>
