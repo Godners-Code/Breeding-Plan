@@ -7,7 +7,7 @@ namespace BP
     internal static partial class 展开
     {
         private static partial class 持久 { }
-        internal static 展开结构[] 常规, 特种, 初始, 缓冲, 终结, 普通, 强化, 
+        internal static 展开结构[] 常规, 特种, 初始, 缓冲, 终结, 普通, 强化,
             一般, 加强, 扩展,突破, 输送, 纵深, 崇拜, 舒适, 空闲, 整合;
         internal static void 初始化 ()
         {

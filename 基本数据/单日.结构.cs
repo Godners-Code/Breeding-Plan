@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 
 namespace BP
 {
@@ -11,7 +12,16 @@ namespace BP
         public 数据类型 类型 { get; }
         public String 完整名称 => $"{符号}{类型}";
         public override String ToString ()
-            => $"[{识别号}-{Convert.ToChar(符号)}] {完整名称} {持续} Steps ({描述})。";        
+            => $"[{识别号}-{Convert.ToChar(符号)}] {完整名称} {持续} Steps ({描述})。";
+        public String Value
+        {
+            get
+            {
+                StringBuilder 输出 = new StringBuilder("行动序列=[");
+                for (Int32 I = 0; I < 持续;) 输出.Append($"{(Char)行动序列[I++].符号},");
+                return $"{输出.ToString().Trim(',')}]";
+            }
+        }
         internal 行动结构[] 行动序列 { get; }
         internal 单日结构 (String 识别号, String 描述, 数据符号 符号, 数据类型 类型, 行动结构[] 行动序列)
         {

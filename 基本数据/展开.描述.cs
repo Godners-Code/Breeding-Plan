@@ -30,8 +30,8 @@ namespace BP
             else if (V.单日符号 != None) return $"000";
             else return $"---";
         }
-        private static String 完整参数 (展开结构 V)
-            => $"{{ {V.灵力变动:00.0000}, {V.效用产生}, {V.功效输出} }}";
+        internal static String 完整参数 (展开结构 V)
+            => V.参数.ToString();
         internal static String 完整名称 (展开结构 V) =>
             $"<{完整符号(V)}> [{V.全局分钟顺序:D6}]";
         internal static String ToString (展开结构 V) =>

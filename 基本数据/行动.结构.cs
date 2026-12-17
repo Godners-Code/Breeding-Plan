@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 
 namespace BP
 {
@@ -12,6 +13,22 @@ namespace BP
         public String 完整名称 => $"{符号}{类型}";
         public override String ToString ()
             => $"[{识别号}-{Convert.ToChar(符号)}] {完整名称} {持续} Steps ({描述})。";
+        public String Value
+        {
+            get
+            {
+                StringBuilder 灵力 = new StringBuilder("灵力变动=[");
+                StringBuilder 效用 = new StringBuilder("效用产生=[");
+                StringBuilder 功效 = new StringBuilder("功效输出=[");
+                for (Int32 I = 0; I < 持续; I++)
+                {
+                    灵力.Append($"{灵力变动[I]:00.0000},");
+                    效用.Append($"{效用产生[I]},");
+                    功效.Append($"{功效输出[I]},");
+                }
+                return $"{灵力.ToString().Trim(',')}],{效用.ToString().Trim(',')}],{功效.ToString().Trim(',')}]";
+            }
+        }
         internal Double[] 灵力变动 { get; }  // Delta
         internal Boolean[] 效用产生 { get; } // Utility
         internal Boolean[] 功效输出 { get; } // Effect

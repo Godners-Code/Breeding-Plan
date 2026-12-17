@@ -30,18 +30,20 @@ namespace BP
         { 
             计时执行(初始化);
             计时执行(展开.全部保存);
-            Debug.WriteLine(展开.整合[0].完整名称);
+            Debug.WriteLine(展开.整合[33558]);
             Int64 B = DateTime.Now.Ticks;
             展开结构[] tmp = 展开.加载("整合展开.csv");
             Int64 E = DateTime.Now.Ticks; 显示间隔(B, E);
             Int32 Y = 0;
             for (Int32 I = 0; I < tmp.Length; I++)
             {
-                if (tmp[I].灵力变动 != 展开.整合[I].灵力变动) throw new Exception($"{I}行,{tmp[I].灵力变动},{展开.整合[I].灵力变动}");
+                if (tmp[I].功效输出 != 展开.整合[I].功效输出) throw new Exception($"{I}行,{tmp[I].功效输出},{展开.整合[I].功效输出}");
                 else Y++;
             }
             Debug.WriteLine(Y);
-
+            Debug.WriteLine(AppDomain.CurrentDomain.BaseDirectory);
+            Debug.WriteLine(周期.整合.Value);
+            Debug.WriteLine(展开.整合[33558].Value);
 
             //B = 刻时间;
             //展开.持久化.保存CSV(展开.突破);

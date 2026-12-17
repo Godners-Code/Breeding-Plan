@@ -26,6 +26,7 @@ namespace BP
 
         public String 完整名称 => 展开描述.完整名称(this);
         public override String ToString () => 展开描述.ToString(this);
+        public String Value => 展开描述.完整参数(this);
 
         internal Double 灵力变动 { get; }  // Delta
         internal Boolean 效用产生 { get; } // Utility
