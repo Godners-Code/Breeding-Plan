@@ -10,7 +10,7 @@ namespace BP
         internal Int32 行动内分钟顺序 { get; }
 
         internal 数据符号 单日符号 { get; }
-        internal Int32 单日内分钟顺序 { get; }
+        public Int32 单日内分钟顺序 { get; }
         internal Int32 单日内行动顺序 { get; }
 
         internal 数据符号 阶段符号 { get; }
@@ -19,9 +19,9 @@ namespace BP
         internal Int32 阶段内单日顺序 { get; }
 
         internal 数据符号 周期符号 { get; }
-        internal Int32 周期内分钟顺序 { get; }
+        public Int32 周期内分钟顺序 { get; }
         internal Int32 周期内行动顺序 { get; }
-        internal Int32 周期内单日顺序 { get; }
+        public Int32 周期内单日顺序 { get; }
         internal Int32 周期内阶段顺序 { get; }
 
         public String 完整名称 => 展开描述.完整名称(this);

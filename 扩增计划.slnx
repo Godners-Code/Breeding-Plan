@@ -18,6 +18,6 @@
     <File Path="持久数据/舒适展开.csv" />
     <File Path="持久数据/输送展开.csv" />
   </Folder>
-  <Project Path="代际数据/代际数据.csproj" />
-  <Project Path="基本数据/基本数据.csproj" />
+  <Project Path="代际数据/代际数据.csproj" Id="baf22b90-859f-4a31-a30d-b2e2c547b07c" />
+  <Project Path="基本数据/基本数据.csproj" Id="6eb09df8-4740-417c-9a00-75cff17582dc" />
 </Solution>
