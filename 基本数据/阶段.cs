@@ -1,6 +1,6 @@
 ﻿namespace BP
 {
-    internal readonly partial struct 阶段结构 { }
+    public readonly partial struct 阶段结构 { }
     internal static partial class 阶段
     {
         private static partial class 序列 { }

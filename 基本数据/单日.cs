@@ -1,6 +1,6 @@
 ﻿namespace BP
 {
-    internal readonly partial struct 单日结构 { }
+    public readonly partial struct 单日结构 { }
     internal static partial class 单日
     {
         private static partial class 序列 { }

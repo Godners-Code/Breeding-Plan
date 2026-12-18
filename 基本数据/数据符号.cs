@@ -1,6 +1,6 @@
 ﻿namespace BP
 {
-    internal enum 数据符号 : System.UInt16
+    public enum 数据符号 : System.UInt16
     {
         常规 = 'U', 特种 = 'E', 初始 = 'B', 缓冲 = 'L', 终结 = 'D', 普通 = 'S',
         强化 = 'A', 一般 = 'R', 加强 = 'G', 扩展 = 'V', 突破 = 'C', 输送 = 'J',

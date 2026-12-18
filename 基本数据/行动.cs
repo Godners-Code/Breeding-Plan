@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace BP
 {
-    internal readonly partial struct 行动结构 { };
+    public readonly partial struct 行动结构 { };
     internal sealed partial class 行动参数 : Tuple<Double, Boolean, Boolean> { };
     internal static partial class 行动
     {

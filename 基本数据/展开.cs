@@ -2,7 +2,7 @@
 
 namespace BP
 {
-    internal readonly partial struct 展开结构 : I数据描述 { }
+    public readonly partial struct 展开结构 : I数据描述 { }
     internal readonly partial struct 展开描述 { }
     internal static partial class 展开
     {

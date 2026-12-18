@@ -1,6 +1,6 @@
 ﻿namespace BP
 {
-    internal readonly partial struct 周期结构 { }
+    public readonly partial struct 周期结构 { }
     internal static partial class 周期
     {
         private static partial class 序列 { }
