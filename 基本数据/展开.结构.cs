@@ -6,7 +6,7 @@ namespace BP
     {
         internal Int32 全局分钟顺序 { get; }
 
-        internal 数据符号 行动符号 { get; }
+        public 数据符号 行动符号 { get; }
         internal Int32 行动内分钟顺序 { get; }
 
         internal 数据符号 单日符号 { get; }

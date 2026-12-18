@@ -8,6 +8,8 @@
     <File Path="持久数据/强化展开.csv" />
     <File Path="持久数据/扩展展开.csv" />
     <File Path="持久数据/整合展开.csv" />
+    <File Path="持久数据/整合灵力序列.csv" />
+    <File Path="持久数据/整合灵力输出.csv" />
     <File Path="持久数据/普通展开.csv" />
     <File Path="持久数据/特种展开.csv" />
     <File Path="持久数据/空闲展开.csv" />

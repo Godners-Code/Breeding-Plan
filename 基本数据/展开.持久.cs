@@ -156,5 +156,8 @@ namespace BP
                 }
             }
         }
+        internal static void 保存 (展开结构[] 展开) => 持久.保存(展开);
+        internal static void 全部保存 () => 持久.全部保存();
+        internal static 展开结构[] 加载 (String 文件名) => 持久.加载(文件名);
     }
 }
