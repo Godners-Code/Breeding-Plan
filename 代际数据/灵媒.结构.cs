@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BP
 {
     partial struct 灵媒结构
     {
-        private const Double 创始胎光灵力 = 11708.542589492D;
         internal Int32 代际 { get; }
         internal Int32 序号 { get; }
         internal 灵媒类型结构 类型 { get; }
@@ -17,8 +12,7 @@ namespace BP
         internal Int32 注灵者 { get; }
         internal Int32 胎灵者 { get; }
         internal 灵媒时点 注灵时点 { get; }
-
-        internal 灵媒结构(Int32 代际, Int32 序号, 灵媒类型结构 类型, 
+        internal 灵媒结构 (Int32 代际, Int32 序号, 灵媒类型结构 类型,
             Double 注入灵力, Int32 注灵者, Int32 胎灵者, Int32 注灵时点)
         {
             this.代际 = 代际; this.类型 = 类型; this.序号 = 序号; 级别 = 类型.级别;

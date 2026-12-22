@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BP
 {
@@ -12,13 +8,19 @@ namespace BP
     internal readonly partial struct 灵媒注灵结构 : I数据描述 { }
     internal static partial class 灵媒
     {
+        internal const Double 创始胎光灵力 = 11708.542589492D;
+        private const Double 灵媒发射指数 = 0.4920626069D;
+        internal static Double 灵媒发射 (Double 灵媒灵力, Double 胎光灵力)
+            => Math.Pow(灵媒灵力, 灵媒发射指数) * Math.Pow(胎光灵力, 1D - 灵媒发射指数);
+
         private static partial class 持久 { }
         internal static 灵媒类型结构 投递, 能量, 扩增, 实干, 漂流, 勤奋, None;
         internal static 灵媒类型结构[] 灵媒类型组;
         internal static 灵媒注灵结构[] 整合灵媒注灵;
-        
+
 
         internal static 灵媒结构 创始灵媒, 默认胎光;
+
 
 
         internal static void 初始化 ()
@@ -33,7 +35,7 @@ namespace BP
             整合灵媒注灵 = 计算注灵序列(灵力.整合灵力输出);
             灵媒类型组 = new 灵媒类型结构[] { 投递, 能量, 扩增, 实干, 漂流, 勤奋 };
             创始灵媒 = new 灵媒结构(0, 0, 投递, 0, -1, -1, 0);
-
+            默认胎光 = new 灵媒结构(0, Int32.MinValue, None, 创始胎光灵力, -1, -1, 0);
         }
 
     }
