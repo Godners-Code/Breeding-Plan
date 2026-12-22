@@ -73,6 +73,15 @@
     <Compile Include="灵力.输出.描述.cs" />
     <Compile Include="灵力.输出.结构.cs" />
     <Compile Include="灵力.输出.计算.cs" />
+    <Compile Include="灵媒.时点.cs" />
+    <Compile Include="灵媒.cs" />
+    <Compile Include="灵媒.持久.cs" />
+    <Compile Include="灵媒.注灵.结构.cs" />
+    <Compile Include="灵媒.注灵.计算.cs" />
+    <Compile Include="灵媒级别.cs" />
+    <Compile Include="灵媒.类型.结构.cs" />
+    <Compile Include="灵媒.结构.cs" />
+    <Compile Include="育灵类型.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
