@@ -23,8 +23,12 @@ namespace BP
             this.灵力变动 = 灵力变动; this.效用产生 = 效用产生; this.功效输出 = 功效输出;
             this.灵力注入 = 灵力注入; this.灵力留存 = 灵力留存; this.灵力输出 = 灵力输出;
         }
-        public String 完整名称 => 灵力序列描述.完整名称(this);
-        public String Value => 灵力序列描述.Value(this);
-        public override String ToString () => 灵力序列描述.ToString(this);
+        public String 完整名称
+            => $"{周期内分钟顺序}:{周期内单日顺序}-{单日内分钟顺序}";
+        public String Value
+            => $"{(Char)行动符号}: {灵力变动:F4}, {灵力注入:F4}, {灵力留存:F4}"
+            + (功效输出 ? $" => {灵力输出:F4}" : "");
+        public override String ToString ()
+            => $"[{完整名称}] = {{ {Value} }}";
     }
 }
