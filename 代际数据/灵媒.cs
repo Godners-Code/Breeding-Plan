@@ -12,7 +12,7 @@ namespace BP
     internal readonly partial struct 灵媒注灵结构 : I数据描述 { }
     internal static partial class 灵媒
     {
-
+        private static partial class 持久 { }
         internal static 灵媒类型结构 投递, 能量, 扩增, 实干, 漂流, 勤奋, None;
         internal static 灵媒类型结构[] 灵媒类型组;
         internal static 灵媒注灵结构[] 整合灵媒注灵;
