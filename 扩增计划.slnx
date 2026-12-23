@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/持久数据/">
+    <File Path="常量清单.md" />
     <File Path="持久数据/一般展开.csv" />
     <File Path="持久数据/初始展开.csv" />
     <File Path="持久数据/加强展开.csv" />
