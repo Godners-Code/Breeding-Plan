@@ -10,8 +10,8 @@ namespace BP
     {
         internal const Double 创始辅灵灵力 = 11708.542589492D;
         internal const Double 注灵发射指数 = 0.4920626069D;
-        internal static Double 灵媒发射 (Double 灵媒灵力, Double 胎光灵力)
-            => Math.Pow(灵媒灵力, 注灵发射指数) * Math.Pow(胎光灵力, 1D - 注灵发射指数);
+        internal static Double 灵媒发射 (Double 注灵输出, Double 辅灵灵力)
+            => Math.Pow(注灵输出, 注灵发射指数) * Math.Pow(辅灵灵力, 1D - 注灵发射指数);
         private static partial class 持久 { }
         internal static 灵媒类型结构 投递, 能量, 扩增, 实干, 漂流, 勤奋, None;
         internal static 灵媒类型结构[] 灵媒类型组;
