@@ -43,7 +43,7 @@ namespace BP
                 private static Regex 文件名正则
                     => new Regex(@"<([^.>]+)", RegexOptions.Compiled);
                 private static String 写入文件名 (展开结构 展开元素)
-                    => $"{文件名正则.Match(展开元素.完整名称).Value.Substring(1)}展开.csv";
+                    => $"{文件名正则.Match(展开元素.Name).Value.Substring(1)}展开.csv";
                 internal static String 写入路径 (展开结构[] 展开)
                     => Path.Combine(SLN目录, C.AFN, 写入文件名(展开[0]));
                 internal static String 加载路径 (String 文件名)

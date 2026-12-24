@@ -10,9 +10,9 @@ namespace BP
         public String 描述 { get; }
         public 数据符号 符号 { get; }
         public 数据类型 类型 { get; }
-        public String 完整名称 => $"{符号}{类型}";
+        public String Name => $"{符号}{类型}";
         public override String ToString ()
-            => $"[{识别号}-{Convert.ToChar(符号)}] {完整名称} {持续} Steps ({描述})。";
+            => $"[{识别号}-{Convert.ToChar(符号)}] {Name} {持续} Steps ({描述})。";
         public String Value
         {
             get

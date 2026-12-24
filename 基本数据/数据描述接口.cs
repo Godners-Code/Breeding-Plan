@@ -4,7 +4,7 @@ namespace BP
 {
     public interface I数据描述
     {
-        String 完整名称 { get; }
+        String Name { get; }
         String ToString ();
         String Value { get; }
     }

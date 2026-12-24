@@ -12,9 +12,9 @@ namespace BP
         internal String 时长 { get; }
         internal 灵媒时点 (Int32 分钟, Int32 胎息隐示 = 0)
         { this.分钟 = 分钟; 单日 = 分钟 / 1440; 时长 = 时点字符串(分钟 - 胎息隐示); }
-        public String 完整名称 => "灵媒时点";
+        public String Name => "灵媒时点";
         public String Value => $"{分钟:00000000}-{单日:00000}";
-        public override string ToString () => $"[{完整名称}] = {{ {Value} }}, {时长}";
+        public override string ToString () => $"[{Name}] = {{ {Value} }}, {时长}";
         public static implicit operator Int32 (灵媒时点 时点) => 时点.分钟;
     }
 }

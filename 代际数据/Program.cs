@@ -1,12 +1,14 @@
-﻿using System;
+﻿using BP;
+using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
-using System.IO;
-using BP;
-using System.Data;
 
 namespace BP
 {
@@ -15,11 +17,13 @@ namespace BP
     {
         internal static class 辅助
         {
+            internal static String 毫秒 (Int64 Begin, Int64 Done)
+                => $"{(Done - Begin) / 10000F:###,000.000}ms";
             internal static void 计时执行 (Action A)
             {
                 Int64 Begin = DateTime.Now.Ticks; A(); Int64 Done = DateTime.Now.Ticks;
-                Console.WriteLine($"{A.Method.Name}\t{(Done - Begin) / 10000F:###,000.000}ms");
-                Debug.WriteLine($"{A.Method.Name}\t{(Done - Begin) / 10000F:###,000.000}ms");
+                Console.WriteLine($"{A.Method.Name}\t{毫秒(Begin, Done)}");
+                Debug.WriteLine($"{A.Method.Name}\t{毫秒(Begin, Done)}");
             }
             private static Int32 字宽 (Char 字)
                 => (字 >= 0x1100 && 字 <= 0x115F)   // 韩文字母 Jamo
@@ -35,13 +39,23 @@ namespace BP
                 || (字 >= 0xFE30 && 字 <= 0xFE6F)   // CJK 兼容形式
                 || (字 >= 0xFF00 && 字 <= 0xFF60)   // 全角 ASCII（含全角标点）
                 || (字 >= 0xFFE0 && 字 <= 0xFFE6)   // 全角符号
-                ? 2 : 1;            
-            private static Int32 字串宽 (Object 字串) 
+                ? 2 : 1;
+            private static Int32 字串宽 (Object 字串)
                 => 字串.ToString().Sum(字宽);
             private static String 加宽 (Object 字串, Int32 整宽)
                 => $"{String.Empty.PadLeft(整宽 - 字串宽(字串))}{字串} ";
             private static void WriteLine (String 内容)
             { Debug.WriteLine(内容); Console.WriteLine(内容); }
+            internal static String 内存
+            {
+                get
+                {
+                    Process P = Process.GetCurrentProcess(); P.Refresh();
+                    Double 私有 = P.PrivateMemorySize64 / 1048576D, 工作集 = P.WorkingSet64 / 1048576D,
+                        提交 = P.PagedMemorySize64 / 1048576D, 托管 = GC.GetTotalMemory(false) / 1048576D;
+                    return $"[私有]={私有:F2}, [工作集]={工作集:F2}, [提交]={提交:F2}, [托管]={托管:F2}";
+                }
+            }
             internal static void 显示数据表 (DataTable 表)
             {
                 Int32[] 列宽 = new Int32[表.Columns.Count];
@@ -85,16 +99,19 @@ namespace BP
             府库类 X = 府库.初始府库;
             Int32 C = 0;
             //Debug.WriteLine($"{DateTime.Now:mm:ss.ffffff}");
-            Int64 Begin = DateTime.Now.Ticks;
-            for (Int32 I = 0; I < 7005000;I++)
+            Int64 Begin = DateTime.Now.Ticks, B, D;
+            for (Int32 I = 0; I < 12000000; I++)
             {
-                X = X.后续府库();               
                 
-                if (I % 100000 == 0) Debug.WriteLine($"{X}\t{DateTime.Now:mm:ss.ffffff}");
+                X = X.后续府库();
+                if (I % 1000000 == 0) 
+                    Debug.WriteLine($"{X.Name}, {DateTime.Now:mm:ss.ffffff}, {{ {X.合计数量.Value} }}, {辅助.内存}");
+                if (I % 10000 == 0 && I > 7000000) 
+                    Debug.WriteLine($"{DateTime.Now:mm:ss.ffffff}, {X}, ");
             }
             Debug.WriteLine($"累计输出= {C}");
             Int64 Done = DateTime.Now.Ticks;
-            
+
             //38,327.190ms
             Debug.WriteLine($"{DateTime.Now:mm:ss.ffffff}");
             Debug.WriteLine($"{(Done - Begin) / 10000F:###,000.000}ms");

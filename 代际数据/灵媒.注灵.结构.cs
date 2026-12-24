@@ -17,8 +17,8 @@ namespace BP
         }
         internal static 灵媒注灵结构 Null
             => new 灵媒注灵结构(0, 0, 0, 灵媒级别.Null, 育灵类型.注灵者);
-        public String 完整名称 => $"{周期内分钟顺序}-{周期内输出顺序}";
+        public String Name => $"{周期内分钟顺序}-{周期内输出顺序}";
         public String Value => $"{级别} - {育灵} - {注入灵力:F4}";
-        public override string ToString () => $"[{完整名称}] = {{ {Value} }}";
+        public override string ToString () => $"[{Name}] = {{ {Value} }}";
     }
 }

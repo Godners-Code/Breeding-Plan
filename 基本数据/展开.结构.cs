@@ -24,7 +24,7 @@ namespace BP
         public Int32 周期内单日顺序 { get; }
         internal Int32 周期内阶段顺序 { get; }
 
-        public String 完整名称 => 展开描述.完整名称(this);
+        public String Name => 展开描述.完整名称(this);
         public override String ToString () => 展开描述.ToString(this);
         public String Value => 展开描述.完整参数(this);
 

@@ -24,8 +24,8 @@ namespace BP
             => new 灵媒结构(代际, 序号, 类型, 注入灵力, 注灵者, 辅灵者, 注灵时点, true);
         internal 灵媒结构 结束辅灵 ()
             => new 灵媒结构(代际, 序号, 类型, 注入灵力, 注灵者, 辅灵者, 注灵时点, false);
-        public String 完整名称 => $"{序号}-{代际}";
+        public String Name => $"{序号}-{代际}";
         public String Value => $"{级别}, {注灵者} * {辅灵者}, {注入灵力:F4} @ {注灵时点.分钟}";
-        public override string ToString () => $"[{完整名称}] = {{ {Value} }} ";
+        public override string ToString () => $"[{Name}] = {{ {Value} }} ";
     }
 }

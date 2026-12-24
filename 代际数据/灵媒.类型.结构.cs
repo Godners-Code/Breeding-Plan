@@ -19,8 +19,8 @@ namespace BP
             产出持续 = new 灵媒时点(产出结束分钟 - 产出起始分钟);
             产出周期 = (产出结束分钟 - 产出起始分钟) / (Int32)育灵;
         }
-        public String 完整名称 => $"!{级别}（{育灵}）";
+        public String Name => $"!{级别}（{育灵}）";
         public String Value => $"{{ {产出起始.单日}, {产出结束.单日}, {产出持续.单日} }} * {产出周期}";
-        public override string ToString () => $"[{完整名称}]: {Value}";
+        public override string ToString () => $"[{Name}]: {Value}";
     }
 }
