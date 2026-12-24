@@ -97,13 +97,17 @@ namespace BP
             辅助.计时执行(府库.初始化);
 
             府库类 X = 府库.初始府库;
+
+            辅助.显示数据表(府库.初始府库.数量表);
+
+            Console.ReadKey();
             Int32 C = 0;
             //Debug.WriteLine($"{DateTime.Now:mm:ss.ffffff}");
             Int64 Begin = DateTime.Now.Ticks, B, D;
             for (Int32 I = 0; I < 12000000; I++)
             {
                 
-                X = X.后续府库();
+                X = X.后序府库();
                 if (I % 1000000 == 0) 
                     Debug.WriteLine($"{X.Name}, {DateTime.Now:mm:ss.ffffff}, {{ {X.合计数量.Value} }}, {辅助.内存}");
                 if (I % 10000 == 0 && I > 7000000) 

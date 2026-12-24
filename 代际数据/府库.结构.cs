@@ -22,7 +22,7 @@ namespace BP
         }
         internal 府库类 (Int32 分钟顺序, List<灵媒结构> 灵媒)
             : this(分钟顺序, 计算.育灵分类(灵媒, out List<灵媒结构> 辅灵者), 辅灵者) { }
-        internal 府库类 后续府库 () => 计算.后序府库(this);
+        internal 府库类 后序府库 () => 计算.后序府库(this);
         public String Name => $"{分钟顺序}";
         public String Value => $"{{ {注灵者数量.Value} }}, {{ {辅灵者数量.Value} }}, {{ {合计数量.Value} }}";
         public override string ToString () => $"[{Name}] = {{ {Value} }}";
