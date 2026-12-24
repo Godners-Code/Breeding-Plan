@@ -21,7 +21,7 @@ namespace BP
 
         internal static void 初始化 ()
         {
-            List<灵媒结构> 初始清单 = new List<灵媒结构> { 灵媒.创始灵媒 };
+            List<灵媒结构> 初始清单 = new List<灵媒结构> { 灵媒.创始注灵者 };
             初始府库 = new 府库类(0, 初始清单);
         }
 

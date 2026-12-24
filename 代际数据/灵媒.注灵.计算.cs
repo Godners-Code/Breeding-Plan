@@ -64,5 +64,18 @@ namespace BP
 
             return 注灵序列;
         }
+        internal static 灵媒类型结构 匹配级别类型 (灵媒级别 级别)
+        {
+            switch (级别) 
+                {
+                case 灵媒级别.投递: return 投递;
+                case 灵媒级别.能量: return 能量;
+                case 灵媒级别.扩增: return 扩增;
+                case 灵媒级别.实干: return 实干;
+                case 灵媒级别.漂流: return 漂流;
+                case 灵媒级别.勤奋: return 扩增;
+                default: return None;
+            }
+        }
     }
 }
