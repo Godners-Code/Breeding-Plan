@@ -100,7 +100,7 @@ namespace BP
 
             辅助.显示数据表(府库.初始府库.数量表);
 
-            Console.ReadKey();
+            
             Int32 C = 0;
             //Debug.WriteLine($"{DateTime.Now:mm:ss.ffffff}");
             Int64 Begin = DateTime.Now.Ticks, B, D;

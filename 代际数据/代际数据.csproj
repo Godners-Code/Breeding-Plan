@@ -68,7 +68,7 @@
     <Compile Include="库府.结构.计算.cs" />
     <Compile Include="府库.cs" />
     <Compile Include="府库.数量.结构.cs" />
-    <Compile Include="府库.结构.cs" />
+    <Compile Include="府库.类.cs" />
     <Compile Include="灵力.cs" />
     <Compile Include="灵力.持久.cs" />
     <Compile Include="灵力.序列.结构.cs" />
