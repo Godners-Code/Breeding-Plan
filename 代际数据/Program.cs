@@ -9,6 +9,8 @@ using System.Linq;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json;
+
 
 namespace BP
 {
@@ -95,16 +97,24 @@ namespace BP
             辅助.计时执行(灵力.初始化);
             辅助.计时执行(灵媒.初始化);
             辅助.计时执行(府库.初始化);
-
+            灵媒.创始注灵者.保存();
             府库类 X = 府库.初始府库;
 
             辅助.显示数据表(府库.初始府库.数量表);
+
+            灵媒结构 a = new 灵媒结构(2,25,灵媒.实干, 123.5,12,13,4123442,-1);
+            Debug.WriteLine("aaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+
+            Debug.WriteLine(灵媒.创始注灵者.ToString());
+            Debug.WriteLine(灵媒.加载灵媒("0-0").ToString());
+
+            Debug.WriteLine("======================");
 
             
             Int32 C = 0;
             //Debug.WriteLine($"{DateTime.Now:mm:ss.ffffff}");
             Int64 Begin = DateTime.Now.Ticks, B, D;
-            for (Int32 I = 0; I < 12000000; I++)
+            for (Int32 I = 0; I < 2; I++) //12000000
             {
                 
                 X = X.后序府库();
