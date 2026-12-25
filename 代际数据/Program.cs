@@ -106,7 +106,7 @@ namespace BP
             Debug.WriteLine("aaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
 
             Debug.WriteLine(灵媒.创始注灵者.ToString());
-            Debug.WriteLine(灵媒.加载灵媒("0-0").ToString());
+            Debug.WriteLine(灵媒.加载灵媒("灵媒-0-0.json").ToString());
 
             Debug.WriteLine("======================");
 

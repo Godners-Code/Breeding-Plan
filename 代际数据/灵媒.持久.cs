@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Text.Json;
 
@@ -18,13 +17,15 @@ namespace BP
                 internal const FileShare SS = FileShare.Read, LS = FileShare.None;     // Save Share,  Loas Share
                 internal const String AFN = "持久数据"; // 持久数据目录名
                 internal const String NFN = "灵媒数据"; // 灵媒数据目录名
-                internal const String TLT =  // 灵力序列标题
-                "灵媒级别,产出起始,产出结束";
-                internal const String TLI =  //  灵媒注灵标题
-                "周期内分钟顺序,周期内输出顺序,注入灵力,级别,育灵";
+                internal const String TLT = "灵媒级别,产出起始,产出结束";                       //  灵力序列标题
+                internal const String TLI = "周期内分钟顺序,周期内输出顺序,注入灵力,级别,育灵"; //  灵媒注灵标题
                 internal static UTF8Encoding U8E => new UTF8Encoding(true);
                 internal static Encoding EU8 => Encoding.UTF8;
-                internal static JsonDocumentOptions JDO => new JsonDocumentOptions() { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip, MaxDepth = 8 };
+                internal static JsonDocumentOptions JDO => new JsonDocumentOptions() {
+                    AllowTrailingCommas = true,
+                    CommentHandling = JsonCommentHandling.Skip,
+                    MaxDepth = 8
+                };
             }
             private static class D // 文件位置
             {
@@ -45,8 +46,12 @@ namespace BP
                     => Path.Combine(SLN目录, C.AFN, $"{文件名}.csv");
                 internal static String 加载路径 (String 文件名)
                     => Path.Combine(SLN目录, C.AFN, 文件名);
-                internal static String 灵媒路径 (String 灵媒名称)
+                internal static String 写入灵媒 (String 灵媒名称)
                     => Path.Combine(SLN目录, C.NFN, $"灵媒-{灵媒名称}.json");
+                internal static String 加载灵媒 (String 文件名)
+                    => Path.Combine(SLN目录, C.NFN, 文件名);
+                internal static String 加载灵媒 (Int32 序号)
+                    => Directory.GetFiles(Path.Combine(SLN目录, C.NFN), $"灵媒-{序号}-*.json")[0];
             }
             private static class P // 数据格式化
             {
@@ -119,7 +124,7 @@ namespace BP
             internal static void 全部保存 ()
             { 保存全部类型(); 保存注灵(整合灵媒注灵, nameof(整合灵媒注灵)); }
             internal static void 保存灵媒 (灵媒结构 灵媒)
-                => File.WriteAllText(D.灵媒路径(灵媒.Name), 灵媒.Json, C.U8E);
+                => File.WriteAllText(D.写入灵媒(灵媒.Name), 灵媒.Json, C.U8E);
             internal static 灵媒类型结构[] 加载全部类型 (String 文件名)
             {
                 using (FileStream FS = new FileStream(D.加载路径(文件名), C.LM, C.LA, C.LS))
@@ -150,29 +155,21 @@ namespace BP
                     return 输出.ToArray();
                 }
             }
-            internal static 灵媒结构 加载灵媒 (String 灵媒名称)
+            internal static 灵媒结构 加载灵媒 (String 文件名)
             {
-                JsonElement JE = JsonDocument.Parse(File.ReadAllText(D.灵媒路径(灵媒名称)), C.JDO).RootElement;
+                JsonElement JE = JsonDocument.Parse(File.ReadAllText(D.加载灵媒(文件名)), C.JDO).RootElement;
                 return new 灵媒结构(P.JSON整形(JE, "代际"), P.JSON整形(JE, "序号"), P.JSON级别(JE, "级别"),
                     P.JSON双精(JE, "注入灵力"), P.JSON整形(JE, "注灵者"), P.JSON整形(JE, "辅灵者"),
                     P.JSON整形(JE, "注灵时点"), P.JSON整形(JE, "辅灵起始"));
             }
+            internal static 灵媒结构 加载灵媒 (Int32 灵媒序号) => 加载灵媒(D.加载灵媒(灵媒序号));
         }
         internal static void 保存 (灵媒注灵结构[] 灵媒注灵, String 文件名) => 持久.保存注灵(灵媒注灵, 文件名);
         internal static void 保存 () => 持久.保存全部类型();
         internal static void 全部保存 () => 持久.全部保存();
         internal static 灵媒类型结构[] 加载全部类型 (String 文件名) => 持久.加载全部类型(文件名);
         internal static 灵媒注灵结构[] 加载灵媒注灵 (String 文件名) => 持久.加载灵媒注灵(文件名);
-        internal static 灵媒结构 加载灵媒 (String 灵媒名称) => 持久.加载灵媒(灵媒名称);
-        internal static 灵媒结构 加载灵媒 (Int32 序号)
-        {
-            // 查找文件夹内的文件
-            // 文件名 = 灵媒-<序号>-<代际>.json
-
-            String 灵媒名称 = "0-0";
-
-
-            return 加载灵媒(灵媒名称);
-        }
+        internal static 灵媒结构 加载灵媒 (String 文件名) => 持久.加载灵媒(文件名);
+        internal static 灵媒结构 加载灵媒 (Int32 序号) => 持久.加载灵媒(序号);
     }
 }
