@@ -2,6 +2,7 @@
   <Folder Name="/府库数据/">
     <File Path="府库数据/府库-0.zip" />
     <File Path="府库数据/府库-10321920_10874880.zip" />
+    <File Path="府库数据/府库-10874880_11427840.zip" />
     <File Path="府库数据/府库-7004160_7557120.zip" />
     <File Path="府库数据/府库-7557120_8110080.zip" />
     <File Path="府库数据/府库-8110080_8663040.zip" />
@@ -13,6 +14,7 @@
     <File Path="持久数据/一般展开.zip" />
     <File Path="持久数据/初始展开.zip" />
     <File Path="持久数据/加强展开.zip" />
+    <File Path="持久数据/周期年序对照.md" />
     <File Path="持久数据/崇拜展开.zip" />
     <File Path="持久数据/常规展开.zip" />
     <File Path="持久数据/常量清单.md" />
@@ -43,6 +45,8 @@
     <File Path="灵媒数据/灵媒-17801_20633-1.zip" />
     <File Path="灵媒数据/灵媒-1_4096-0.zip" />
     <File Path="灵媒数据/灵媒-1_4096-1.zip" />
+    <File Path="灵媒数据/灵媒-20634_23314-0.zip" />
+    <File Path="灵媒数据/灵媒-20634_23314-1.zip" />
     <File Path="灵媒数据/灵媒-4097_6144-1.zip" />
     <File Path="灵媒数据/灵媒-6145_9608-0.zip" />
     <File Path="灵媒数据/灵媒-6145_9608-1.zip" />
