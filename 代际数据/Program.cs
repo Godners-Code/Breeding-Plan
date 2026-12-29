@@ -21,12 +21,16 @@ namespace BP
         {
             internal static String 毫秒 (Int64 Begin, Int64 Done)
                 => $"{(Done - Begin) / 10000F:###,000.000}ms";
+            private static Int64 DT => DateTime.Now.Ticks;
+            private static String S (Delegate A, Int64 Begin, Int64 Done)
+                => $"{A.Method.Name}\t{(Done - Begin) / 10000F:###,000.000}ms";
+            private static void 回显 (String 信息) { Debug.WriteLine(信息); Console.WriteLine(信息); }
+            //internal static Object 计时执行 (Delegate D, params Object[] P)
+            //{ Int64 B = DT; Object R = D.DynamicInvoke(P); Int64 F = DT; 回显(S(D, B, F)); return R; }
             internal static void 计时执行 (Action A)
-            {
-                Int64 Begin = DateTime.Now.Ticks; A(); Int64 Done = DateTime.Now.Ticks;
-                Console.WriteLine($"{A.Method.Name}\t{毫秒(Begin, Done)}");
-                Debug.WriteLine($"{A.Method.Name}\t{毫秒(Begin, Done)}");
-            }
+            { Int64 B = DT; A(); Int64 F = DT; 回显(S(A, B, F)); }
+            internal static TR 计时执行<TP, TR> (Func<TP, TR> F, TP P)
+            { Int64 B = DT; TR R = F(P); Int64 D = DT; 回显(S(F, B, D)); return R; }
             private static Int32 字宽 (Char 字)
                 => (字 >= 0x1100 && 字 <= 0x115F)   // 韩文字母 Jamo
                 || (字 == 0x2329 || 字 == 0x232A)
@@ -105,27 +109,20 @@ namespace BP
             辅助.计时执行(府库.初始化);
             //灵媒.创始注灵者.保存();
             //府库类 X = 府库.初始府库;
-            
-
-          
 
             //辅助.显示数据表(府库.初始府库.数量表);
 
-
-
-
             Debug.WriteLine("======================");
 
-
-
-
-            府库类 X = 府库.加载(7004160); X.保存();
-            Debug.Write($"{DateTime.Now:mm:ss}  {X}");
-            for (Int32 I = 7004160 + 1440; I <= 7004160 + 552960; I += 1440)
-            {
-                X = X.连续后推(I); X.保存(false, true);
-                Debug.WriteLine($"{DateTime.Now:mm:ss}  {X}");
-            }
+            //府库类 X = 府库.加载(7004160); X.保存();
+            //Debug.Write($"{DateTime.Now:mm:ss}  {X}");
+            //for (Int32 I = 7004160 + 1440; I <= 7004160 + 552960; I += 1440)
+            //{
+            //    X = X.连续后推(I); X.保存(false, true);
+            //    Debug.WriteLine($"{DateTime.Now:mm:ss}  {X}");
+            //}
+            //府库类 X = 辅助.计时执行(府库.加载, 7557120);  //7557120
+            //府库类 X = 府库.加载(7557120);
 
         }
     }
