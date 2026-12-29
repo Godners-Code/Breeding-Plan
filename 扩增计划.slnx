@@ -1,40 +1,44 @@
 <Solution>
   <Folder Name="/府库数据/">
-    <File Path="府库数据/府库-0.json" />
-    <File Path="府库数据/府库-7004160.json" />
+    <File Path="府库数据/府库-0.zip" />
     <File Path="府库数据/府库-7004160_7557120.zip" />
-    <File Path="府库数据/府库-7557120.json" />
     <File Path="府库数据/府库-7557120_8110080.zip" />
-    <File Path="府库数据/府库-8110080.json" />
+    <File Path="府库数据/府库-8110080_8663040.zip" />
+    <File Path="府库数据/府库-8663040_9216000.zip" />
   </Folder>
   <Folder Name="/持久数据/">
-    <File Path="持久数据/一般展开.csv" />
-    <File Path="持久数据/初始展开.csv" />
-    <File Path="持久数据/加强展开.csv" />
-    <File Path="持久数据/崇拜展开.csv" />
-    <File Path="持久数据/常规展开.csv" />
+    <File Path="持久数据/一般展开.zip" />
+    <File Path="持久数据/初始展开.zip" />
+    <File Path="持久数据/加强展开.zip" />
+    <File Path="持久数据/崇拜展开.zip" />
+    <File Path="持久数据/常规展开.zip" />
     <File Path="持久数据/常量清单.md" />
-    <File Path="持久数据/强化展开.csv" />
-    <File Path="持久数据/扩展展开.csv" />
-    <File Path="持久数据/整合展开.csv" />
-    <File Path="持久数据/整合灵力序列.csv" />
-    <File Path="持久数据/整合灵力输出.csv" />
-    <File Path="持久数据/整合灵媒注灵.csv" />
-    <File Path="持久数据/普通展开.csv" />
-    <File Path="持久数据/特种展开.csv" />
-    <File Path="持久数据/空闲展开.csv" />
-    <File Path="持久数据/突破展开.csv" />
-    <File Path="持久数据/纵深展开.csv" />
-    <File Path="持久数据/终结展开.csv" />
-    <File Path="持久数据/缓冲展开.csv" />
-    <File Path="持久数据/舒适展开.csv" />
-    <File Path="持久数据/输送展开.csv" />
+    <File Path="持久数据/强化展开.zip" />
+    <File Path="持久数据/扩展展开.zip" />
+    <File Path="持久数据/整合展开.zip" />
+    <File Path="持久数据/整合灵力序列.zip" />
+    <File Path="持久数据/整合灵力输出.zip" />
+    <File Path="持久数据/整合灵媒注灵.zip" />
+    <File Path="持久数据/普通展开.zip" />
+    <File Path="持久数据/灵媒类型组.zip" />
+    <File Path="持久数据/特种展开.zip" />
+    <File Path="持久数据/空闲展开.zip" />
+    <File Path="持久数据/突破展开.zip" />
+    <File Path="持久数据/纵深展开.zip" />
+    <File Path="持久数据/终结展开.zip" />
+    <File Path="持久数据/缓冲展开.zip" />
+    <File Path="持久数据/舒适展开.zip" />
+    <File Path="持久数据/输送展开.zip" />
   </Folder>
   <Folder Name="/灵媒数据/">
     <File Path="灵媒数据/灵媒-0-0.json" />
     <File Path="灵媒数据/灵媒-1_4096-0.zip" />
     <File Path="灵媒数据/灵媒-1_4096-1.zip" />
     <File Path="灵媒数据/灵媒-4097_6144-1.zip" />
+    <File Path="灵媒数据/灵媒-6145_9608-0.zip" />
+    <File Path="灵媒数据/灵媒-6145_9608-1.zip" />
+    <File Path="灵媒数据/灵媒-9609_12888-0.zip" />
+    <File Path="灵媒数据/灵媒-9609_12888-1.zip" />
   </Folder>
   <Project Path="代际数据/代际数据.csproj" Id="baf22b90-859f-4a31-a30d-b2e2c547b07c" />
   <Project Path="基本数据/基本数据.csproj" Id="6eb09df8-4740-417c-9a00-75cff17582dc" />

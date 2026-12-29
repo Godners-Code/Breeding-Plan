@@ -64,7 +64,7 @@ namespace BP
                 }
                 if (候选辅灵者.Count == 0) { 辅灵者 = 灵媒.创始辅灵者(最大序号 + 1, 分钟顺序); return false; }
                 Int32 最小注灵时点 = Int32.MaxValue, 辅灵者索引 = 0;
-                for (Int32 I = 0; I < 候选辅灵者.Count; I++) // 
+                for (Int32 I = 0; I < 候选辅灵者.Count; I++)
                 {
                     灵媒结构 当前候选者 = 候选辅灵者[I];
                     if (当前候选者.注灵时点 < 最小注灵时点)
