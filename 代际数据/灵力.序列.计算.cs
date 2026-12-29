@@ -5,7 +5,7 @@ namespace BP
 {
     partial class 灵力
     {        
-        private static Double 注灵灵力输出 (Double 灵力留存)
+        internal static Double 注灵灵力输出 (Double 灵力留存)
             => Math.Sign(灵力留存) * 灵力输出系数 * Math.Pow(Math.Abs(灵力留存), 灵力输出指数);
         private static 灵力序列结构[] 计算灵力序列 (展开结构[] 展开)
         {

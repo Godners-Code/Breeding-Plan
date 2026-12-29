@@ -1,9 +1,9 @@
 ﻿namespace BP
 {
-    internal readonly partial struct 灵媒类型结构 : I数据描述 { }
+    public readonly partial struct 灵媒类型结构 : I数据描述 { }
     internal readonly partial struct 灵媒时点 : I数据描述 { }
-    internal readonly partial struct 灵媒结构 : I数据描述 { }
-    internal readonly partial struct 灵媒注灵结构 : I数据描述 { }
+    public readonly partial struct 灵媒结构 : I数据描述 { }
+    public readonly partial struct 灵媒注灵结构 : I数据描述 { }
     internal static partial class 灵媒
     {
         private static partial class 持久 { }
@@ -11,7 +11,6 @@
         internal static 灵媒类型结构[] 灵媒类型组;
         internal static 灵媒注灵结构[] 整合灵媒注灵;
         internal static 灵媒结构 创始注灵者;
-
         internal static void 初始化 ()
         {
             投递 = new 灵媒类型结构(灵媒级别.投递, 7004160, 11427840);

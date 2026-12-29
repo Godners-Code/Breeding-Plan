@@ -1,10 +1,13 @@
 <Solution>
   <Folder Name="/府库数据/">
     <File Path="府库数据/府库-0.zip" />
+    <File Path="府库数据/府库-10321920_10874880.zip" />
     <File Path="府库数据/府库-7004160_7557120.zip" />
     <File Path="府库数据/府库-7557120_8110080.zip" />
     <File Path="府库数据/府库-8110080_8663040.zip" />
     <File Path="府库数据/府库-8663040_9216000.zip" />
+    <File Path="府库数据/府库-9216000_9768960.zip" />
+    <File Path="府库数据/府库-9768960_10321920.zip" />
   </Folder>
   <Folder Name="/持久数据/">
     <File Path="持久数据/一般展开.zip" />
@@ -31,14 +34,20 @@
     <File Path="持久数据/输送展开.zip" />
   </Folder>
   <Folder Name="/灵媒数据/">
-    <File Path="灵媒数据/灵媒-0-0.json" />
+    <File Path="灵媒数据/灵媒-0-0.zip" />
+    <File Path="灵媒数据/灵媒-12289_15120-0.zip" />
+    <File Path="灵媒数据/灵媒-12289_15120-1.zip" />
+    <File Path="灵媒数据/灵媒-15121_17801-0.zip" />
+    <File Path="灵媒数据/灵媒-15121_17801-1.zip" />
+    <File Path="灵媒数据/灵媒-17801_20633-0.zip" />
+    <File Path="灵媒数据/灵媒-17801_20633-1.zip" />
     <File Path="灵媒数据/灵媒-1_4096-0.zip" />
     <File Path="灵媒数据/灵媒-1_4096-1.zip" />
     <File Path="灵媒数据/灵媒-4097_6144-1.zip" />
     <File Path="灵媒数据/灵媒-6145_9608-0.zip" />
     <File Path="灵媒数据/灵媒-6145_9608-1.zip" />
-    <File Path="灵媒数据/灵媒-9609_12888-0.zip" />
-    <File Path="灵媒数据/灵媒-9609_12888-1.zip" />
+    <File Path="灵媒数据/灵媒-9609_12288-0.zip" />
+    <File Path="灵媒数据/灵媒-9609_12288-1.zip" />
   </Folder>
   <Project Path="代际数据/代际数据.csproj" Id="baf22b90-859f-4a31-a30d-b2e2c547b07c" />
   <Project Path="基本数据/基本数据.csproj" Id="6eb09df8-4740-417c-9a00-75cff17582dc" />

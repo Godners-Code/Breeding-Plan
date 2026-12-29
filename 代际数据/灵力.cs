@@ -1,7 +1,7 @@
 ﻿namespace BP
 {
-    internal readonly partial struct 灵力序列结构 : I数据描述 { }
-    internal readonly partial struct 灵力输出结构 : I数据描述 { }
+    public readonly partial struct 灵力序列结构 : I数据描述 { }
+    public readonly partial struct 灵力输出结构 : I数据描述 { }
     internal static partial class 灵力
     {
         private static partial class 持久 { }

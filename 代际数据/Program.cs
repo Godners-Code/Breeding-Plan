@@ -29,7 +29,7 @@ namespace BP
             { Int64 B = DT; A(P1, P2); Int64 F = DT; 回显(S(A, B, F)); }
             internal static TR 计时执行<TP, TR> (Func<TP, TR> F, TP P)
             { Int64 B = DT; TR R = F(P); Int64 D = DT; 回显(S(F, B, D)); return R; }
-            private static void 回显 (String 内容) { Debug.WriteLine(内容); Console.WriteLine(内容); }
+            internal static void 回显 (String 内容) { Debug.WriteLine(内容); Console.WriteLine(内容); }
             internal static String 内存
             {
                 get
@@ -61,9 +61,10 @@ namespace BP
         internal static void Main ()
         {
             辅助.计时执行(基本数据.初始化);
-            辅助.计时执行(灵力.初始化);
-            辅助.计时执行(灵媒.初始化);
-            辅助.计时执行(府库.初始化);
+            辅助.计时执行(代际数据.初始化);
+            //辅助.计时执行(灵力.初始化);
+            //辅助.计时执行(灵媒.初始化);
+            //辅助.计时执行(府库.初始化);
             //灵媒.创始注灵者.保存();
             //府库类 X = 府库.初始府库;
 
@@ -72,14 +73,22 @@ namespace BP
             Debug.WriteLine("======================");
 
             //计算一年
-            Int32 起始时点 = 8663040;     //  7004160  7557120  8110080  8663040  9216000
+            Int32 起始时点 = 10321920;
+            //  7004160   7557120   8110080   8663040   9216000
+            //  9768960  10321920  10874880  11427840  11980800
             府库类 X = 辅助.计时执行(府库.加载, 起始时点);
+            Debug.WriteLine($"{X}\t{辅助.内存}");
+            Int64 Begin = DateTime.Now.Ticks;
+
             for (Int32 I = 起始时点; I <= 起始时点 + 552960; I += 1440)
             {
-                X = 辅助.计时执行(X.连续后推, I); 辅助.计时执行(X.保存, false, false);
-                Debug.WriteLine($"{X}\t{辅助.内存}");
+                X = 辅助.计时执行(X.连续后推, I); 辅助.计时执行(X.保存, false, true);
+                辅助.回显($"{X}\t{辅助.内存}");
             }
 
+            Int64 Done = DateTime.Now.Ticks;
+            String S =  $"后退总耗时\t{(Done - Begin) / 10000F:###,000.000}ms";
+            辅助.回显(S);
         }
     }
 }
