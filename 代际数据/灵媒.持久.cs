@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.Json;
 
@@ -48,6 +49,12 @@ namespace BP
                     => Path.Combine(SLN目录, C.AFN, 文件名);
                 internal static String 写入灵媒 (String 灵媒名称)
                     => Path.Combine(SLN目录, C.NFN, $"灵媒-{灵媒名称}.json");
+                internal static String[] 批量写入灵媒 (String[] 灵媒名称)
+                {
+                    String SLN = SLN目录; return 灵媒名称
+                        .Select(V => Path.Combine(SLN, C.NFN, $"灵媒-{V}.json")).ToArray();
+                }
+                internal static String 灵媒目录 => Path.Combine(SLN目录, C.NFN);
                 internal static String 加载灵媒 (String 文件名)
                     => Path.Combine(SLN目录, C.NFN, 文件名);
                 internal static String 加载灵媒 (Int32 序号)
@@ -128,6 +135,15 @@ namespace BP
                 String 文件名 = D.写入灵媒(灵媒.Name);
                 if (!File.Exists(文件名) || 覆盖) File.WriteAllText(文件名, 灵媒.Json, C.U8E);
             }
+            internal static void 批量保存灵媒 (灵媒结构[] 灵媒组, Boolean 覆盖)
+            {
+                String[] 灵媒名称 = 灵媒组.Select(V => V.Name).ToArray();
+                String[] 文件名组 = D.批量写入灵媒(灵媒名称);
+                String[] 现有文件 = Directory.EnumerateFiles(D.灵媒目录).ToArray();
+                Boolean[] 文件存在 = 文件名组.Select(V => 现有文件.Contains(V)).ToArray();
+                for (Int32 I = 0; I < 灵媒组.Length; I++) if (覆盖 || !文件存在[I])
+                    File.WriteAllText(文件名组[I], 灵媒组[I].Json, C.U8E);
+            }
             internal static 灵媒类型结构[] 加载全部类型 (String 文件名)
             {
                 using (FileStream FS = new FileStream(D.加载路径(文件名), C.LM, C.LA, C.LS))
@@ -173,6 +189,7 @@ namespace BP
         internal static 灵媒类型结构[] 加载全部类型 (String 文件名) => 持久.加载全部类型(文件名);
         internal static 灵媒注灵结构[] 加载灵媒注灵 (String 文件名) => 持久.加载灵媒注灵(文件名);
         internal static void 保存灵媒 (灵媒结构 灵媒, Boolean 覆盖) => 持久.保存灵媒(灵媒, 覆盖);
+        internal static void 批量保存灵媒 (灵媒结构[] 灵媒组, Boolean 覆盖) => 持久.批量保存灵媒(灵媒组, 覆盖);
         internal static 灵媒结构 加载灵媒 (String 文件名) => 持久.加载灵媒(文件名);
         internal static 灵媒结构 加载灵媒 (Int32 序号) => 持久.加载灵媒(序号);
     }

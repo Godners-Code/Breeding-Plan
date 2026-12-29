@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Diagnostics;
 using System.Linq;
 
 namespace BP
@@ -53,15 +52,14 @@ namespace BP
                 List<灵媒结构> 辅灵者清单, out 灵媒结构 辅灵者)
             {
                 List<灵媒结构> 候选辅灵者 = new List<灵媒结构>();
-                
+
                 for (Int32 I = 0; I < 辅灵者清单.Count; I++)
-                {                    
+                {
                     灵媒结构 当前辅灵者 = 辅灵者清单[I];
                     if (当前辅灵者.辅灵起始 != -1) continue;
                     Int32 产出起始 = 当前辅灵者.注灵时点 + 当前辅灵者.类型.产出起始;
                     Int32 产出结束 = 当前辅灵者.注灵时点 + 当前辅灵者.类型.产出结束;
                     if (!处于中间(分钟顺序, 产出起始, 产出结束)) continue;
-                    Debug.WriteLine($"{当前辅灵者.序号}==={当前辅灵者.辅灵起始}=={产出起始}<{分钟顺序}>{产出结束}");
                     候选辅灵者.Add(当前辅灵者);
                 }
                 if (候选辅灵者.Count == 0) { 辅灵者 = 灵媒.创始辅灵者(最大序号 + 1, 分钟顺序); return false; }
@@ -100,7 +98,7 @@ namespace BP
                             最大序号, 前序府库.辅灵者府库, out 灵媒结构 选中辅灵者);
                         if (存在辅灵者)
                         { 后序辅灵清单.Remove(选中辅灵者); 后序辅灵清单.Add(选中辅灵者.开始辅灵(后序分钟顺序)); }
-                        else { 最大序号++; 后序辅灵清单.Add(选中辅灵者); }                        
+                        else { 最大序号++; 后序辅灵清单.Add(选中辅灵者); }
                         // 添加新灵媒
                         Double 次代注入灵力 = 灵媒发射(
                             注入灵媒.注入灵力 + 当前注灵者.注入灵力, 选中辅灵者.注入灵力);

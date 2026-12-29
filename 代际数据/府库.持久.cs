@@ -54,11 +54,11 @@ namespace BP
             internal static void 保存府库 (府库类 府库, Boolean 覆盖, Boolean 同时保存灵媒)
             {
                 String 文件名 = D.写入路径(府库.Name);
-                if (!File.Exists(文件名) || 覆盖) 
+                if (覆盖 || !File.Exists(文件名))
                     File.WriteAllText(文件名, 府库.Json, C.U8E);
                 if (!同时保存灵媒) return;
-                for (Int32 I = 0; I < 府库.注灵者府库.Count; I++) 府库.注灵者府库[I].保存(覆盖);
-                for (Int32 I = 0; I < 府库.辅灵者府库.Count; I++) 府库.辅灵者府库[I].保存(覆盖);
+                灵媒.批量保存灵媒(府库.注灵者府库.ToArray(), 覆盖);
+                灵媒.批量保存灵媒(府库.辅灵者府库.ToArray(), 覆盖);
             }
             internal static 府库类 加载府库 (String 文件名)
             {
