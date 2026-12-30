@@ -65,7 +65,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="代际数据.cs" />
-    <Compile Include="库府.结构.计算.cs" />
+    <Compile Include="库府.类.计算.cs" />
     <Compile Include="府库.cs" />
     <Compile Include="府库.持久.cs" />
     <Compile Include="府库.数量.结构.cs" />
